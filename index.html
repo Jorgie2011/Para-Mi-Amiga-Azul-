@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07152f">
+  <meta name="description" content="Una pequeña sorpresa hecha con cariño para Azul.">
+  <title>Para Azul | Una pequeña sorpresa</title>
+  <link rel="preload" as="image" href="assets/images/fondo-principal.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <!-- PANTALLA DE ACCESO -->
+    <section id="access-screen" class="screen blue-screen is-active" aria-labelledby="access-title">
+      <div class="blue-shade" aria-hidden="true"></div>
+      <div class="access-wrap">
+        <div class="access-panel glass-panel">
+          <div class="micro-label">UNA PEQUEÑA SORPRESA</div>
+          <h1 id="access-title">Feliz cumpleaños,<br><span>cada día más vieja</span></h1>
+          <p class="instruction">Inserte el código</p>
+
+          <div id="pin-dots" class="pin-display" aria-label="Código de ocho dígitos" aria-live="polite">
+            <span class="pin-group"><i data-pin-index="0">_</i><i data-pin-index="1">_</i></span>
+            <span class="pin-separator">/</span>
+            <span class="pin-group"><i data-pin-index="2">_</i><i data-pin-index="3">_</i></span>
+            <span class="pin-separator">/</span>
+            <span class="pin-group pin-group-long"><i data-pin-index="4">_</i><i data-pin-index="5">_</i><i data-pin-index="6">_</i><i data-pin-index="7">_</i></span>
+          </div>
+          <p id="access-message" class="access-message" aria-live="polite"> </p>
+
+          <div id="keypad" class="keypad" aria-label="Teclado numérico">
+            <button class="number-key" type="button" data-digit="1" aria-label="Uno"><img src="assets/images/numero-1.svg" alt="1"></button>
+            <button class="number-key" type="button" data-digit="2" aria-label="Dos"><img src="assets/images/numero-2.svg" alt="2"></button>
+            <button class="number-key" type="button" data-digit="3" aria-label="Tres"><img src="assets/images/numero-3.svg" alt="3"></button>
+            <button class="number-key" type="button" data-digit="4" aria-label="Cuatro"><img src="assets/images/numero-4.svg" alt="4"></button>
+            <button class="number-key" type="button" data-digit="5" aria-label="Cinco"><img src="assets/images/numero-5.svg" alt="5"></button>
+            <button class="number-key" type="button" data-digit="6" aria-label="Seis"><img src="assets/images/numero-6.svg" alt="6"></button>
+            <button class="number-key" type="button" data-digit="7" aria-label="Siete"><img src="assets/images/numero-7.svg" alt="7"></button>
+            <button class="number-key" type="button" data-digit="8" aria-label="Ocho"><img src="assets/images/numero-8.svg" alt="8"></button>
+            <button class="number-key" type="button" data-digit="9" aria-label="Nueve"><img src="assets/images/numero-9.svg" alt="9"></button>
+            <button class="key-action clear-key" type="button" data-action="clear">BORRAR</button>
+            <button class="number-key zero-key" type="button" data-digit="0" aria-label="Cero"><img src="assets/images/numero-0.svg" alt="0"></button>
+            <button class="key-action backspace-key" type="button" data-action="backspace" aria-label="Borrar último dígito">⌫</button>
+          </div>
+          <div class="access-footnote">Un pequeño recuerdo espera por ti</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSICIÓN FLORAL -->
+    <div id="flower-transition" class="flower-transition" aria-hidden="true"></div>
+
+    <!-- MENÚ PRINCIPAL -->
+    <section id="menu-screen" class="screen blue-screen" aria-labelledby="menu-title" hidden>
+      <div class="blue-shade menu-shade" aria-hidden="true"></div>
+      <header class="menu-header">
+        <div class="micro-label">UN DETALLE PARA TI</div>
+        <h2 id="menu-title">Tus cartas</h2>
+        <p>Abre cada pequeño recuerdo a su tiempo.</p>
+      </header>
+
+      <div class="cards-layout">
+        <div class="top-pair">
+          <article class="menu-card-wrap">
+            <button class="glass-card small-card" type="button" data-open-card="3" aria-label="Abrir carta 3">
+              <span class="card-number">03</span>
+              <span class="card-name">CARTA TRES</span>
+              <span class="glass-glint" aria-hidden="true"></span>
+            </button>
+            <button class="open-label" type="button" data-open-card="3">Abrir <span aria-hidden="true">↗</span></button>
+            <p class="unlock-hint" data-hint="3"></p>
+          </article>
+          <article class="menu-card-wrap">
+            <button class="glass-card small-card" type="button" data-open-card="2" aria-label="Abrir carta 2">
+              <span class="card-number">02</span>
+              <span class="card-name">CARTA DOS</span>
+              <span class="glass-glint" aria-hidden="true"></span>
+            </button>
+            <button class="open-label" type="button" data-open-card="2">Abrir <span aria-hidden="true">↗</span></button>
+            <p class="unlock-hint" data-hint="2"></p>
+          </article>
+        </div>
+
+        <div class="center-card-row">
+          <article class="menu-card-wrap center-card-wrap">
+            <button class="glass-card small-card" type="button" data-open-card="1" aria-label="Abrir carta 1">
+              <span class="card-number">01</span>
+              <span class="card-name">CARTA UNO</span>
+              <span class="glass-glint" aria-hidden="true"></span>
+            </button>
+            <button class="open-label" type="button" data-open-card="1">Abrir <span aria-hidden="true">↗</span></button>
+            <p class="unlock-hint" data-hint="1"></p>
+          </article>
+        </div>
+
+        <article class="menu-card-wrap special-card-wrap">
+          <button class="glass-card special-card" type="button" data-open-card="4" aria-label="Abrir carta especial de cumpleaños">
+            <span class="special-number">04</span>
+            <span class="special-copy"><strong>La carta especial</strong><small>01 de enero · Tu día</small></span>
+            <span class="special-orbit" aria-hidden="true"></span>
+            <span class="glass-glint" aria-hidden="true"></span>
+          </button>
+          <button class="open-label" type="button" data-open-card="4">Abrir <span aria-hidden="true">↗</span></button>
+          <p class="unlock-hint" data-hint="4"></p>
+        </article>
+      </div>
+      <footer class="menu-footer">Hecho especialmente para ti <span>✦</span></footer>
+    </section>
+
+    <!-- LECTURA DE CARTAS 1, 2 Y 3 / ESCENA ESPECIAL DE CARTA 4 -->
+    <section id="letter-screen" class="screen letter-screen" hidden aria-live="polite">
+      <div id="letter-standard" class="letter-standard" hidden>
+        <div class="letter-decor decor-left" aria-hidden="true"><img src="assets/images/flor-violeta.svg" alt=""></div>
+        <div class="letter-decor decor-right" aria-hidden="true"><img src="assets/images/flor-lila.svg" alt=""></div>
+        <article class="letter-paper">
+          <div class="letter-topline">UN RECUERDO PARA TI</div>
+          <h2 id="letter-title">FALTAN 3 DÍAS</h2>
+          <p id="letter-date" class="letter-date"></p>
+          <p id="letter-dedication" class="letter-dedication">Para Azul 💙</p>
+          <div class="letter-divider"><span></span>✦<span></span></div>
+          <div id="letter-body" class="letter-body"></div>
+          <div class="letter-signoff">Con cariño <span>✿</span></div>
+        </article>
+        <button class="back-button" type="button" data-back-to-menu>Volver a tus cartas</button>
+      </div>
+
+      <div id="letter-special" class="letter-special" hidden>
+        <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+        <div class="birthday-scene">
+          <div class="birthday-kicker">01 · ENERO · 2027</div>
+          <h2 id="special-title">¡HOY ES EL GRAN DÍA!</h2>
+          <p class="birthday-subtitle">Una celebración para tus 17 años</p>
+          <img class="pixel-cake" src="assets/images/pastel-pixel.svg" alt="Pastel de cumpleaños pixel-art con velas encendidas">
+          <div class="birthday-sparkles" aria-hidden="true">✦　✧　✦</div>
+        </div>
+        <article class="special-letter-paper">
+          <div class="letter-topline">EL DÍA QUE TANTO ESPERÁBAMOS</div>
+          <p id="special-date" class="letter-date">1 de enero de 2027</p>
+          <p id="special-dedication" class="letter-dedication">Para Azul 💙</p>
+          <div class="letter-divider"><span></span>✦<span></span></div>
+          <div id="special-body" class="letter-body"></div>
+          <div class="letter-signoff">Con cariño <span>✿</span></div>
+        </article>
+        <button class="back-button special-back" type="button" data-back-to-menu>Volver a tus cartas</button>
+      </div>
+    </section>
+
+    <button id="music-toggle" class="music-toggle" type="button" aria-label="Activar o pausar música" title="Activar o pausar música" hidden>
+      <span class="music-icon" aria-hidden="true">♫</span>
+      <span id="music-label">Música</span>
+    </button>
+    <div class="brand-watermark" aria-hidden="true">
+      <span class="brand-corner brand-top-left"><b>STUDIO 01</b><i> DIGITAL EXPERIENCES</i></span>
+      <span class="brand-corner brand-top-right"><b>S<span>·</span>01</b></span>
+      <span class="brand-corner brand-bottom-left"><i>DESIGN · WEB · CODE</i></span>
+      <span class="brand-corner brand-bottom-right"><b>STUDIO 01</b></span>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

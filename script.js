@@ -347,11 +347,12 @@ async function switchTrack(trackKey) {
 
   // No reiniciar una pista que ya está sonando en la pantalla actual.
   if (trackKey === currentTrackKey &&
-      audioPlayer.dataset.track === trackKey &&
-      !audioPlayer.paused) {
-    updateMusicButton();
-    return;
-  }
+    audioPlayer.dataset.track === trackKey &&
+    !audioPlayer.paused &&
+    audioPlayer.volume > 0.05) {
+  updateMusicButton();
+  return;
+  } 
 
   const token = ++switchToken;
   window.cancelAnimationFrame(fadeFrame);

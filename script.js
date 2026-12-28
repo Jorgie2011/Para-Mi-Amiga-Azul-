@@ -430,6 +430,38 @@ async function switchTrack(trackKey) {
 }
 
 function toggleMusic() {
+  if (!audioPlayer.paused && musicEnabled) {
+    musicEnabled = false;
+    ++switchToken;
+    window.cancelAnimationFrame(fadeFrame);
+    audioPlayer.pause();
+    audioPlayer.volume = 0;
+    updateMusicButton();
+    return;
+  }
+
+  musicEnabled = true;
+  musicNeedsGesture = false;
+
+  if (!audioPlayer.src) {
+    audioPlayer.src = TRACKS[currentTrackKey];
+    audioPlayer.dataset.track = currentTrackKey;
+    audioPlayer.load();
+  }
+
+  audioPlayer.volume = 0.38;
+
+  audioPlayer.play()
+    .then(() => {
+      musicNeedsGesture = false;
+      updateMusicButton();
+    })
+    .catch(error => {
+      musicNeedsGesture = true;
+      updateMusicButton();
+      showToast("No se pudo iniciar. Inténtalo otra vez.", 3200);
+    });
+}
   // Si el navegador bloqueó el autoplay, el primer toque debe iniciar el audio,
   // no interpretarse como una orden de pausa.
   if (musicEnabled && !audioPlayer.paused) {

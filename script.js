@@ -342,40 +342,47 @@ function fadeVolume(target, duration, token) {
   });
 }
 
+
 async function switchTrack(trackKey) {
   if (!TRACKS[trackKey]) return;
 
   const token = ++switchToken;
   window.cancelAnimationFrame(fadeFrame);
 
-  if (audioPlayer.dataset.track && Number.isFinite(audioPlayer.currentTime)) {
+  if (
+    audioPlayer.dataset.track &&
+    Number.isFinite(audioPlayer.currentTime)
+  ) {
     trackPositions[audioPlayer.dataset.track] = audioPlayer.currentTime;
   }
 
-  const wasPlaying = !audioPlayer.paused;
   currentTrackKey = trackKey;
   musicNeedsGesture = false;
 
-  // Se baja y pausa la pista anterior antes de cargar la siguiente.
-  if (wasPlaying) {
-    const faded = await fadeVolume(0, 220, token);
-    if (!faded || token !== switchToken) return;
-  }
   audioPlayer.pause();
+
   if (token !== switchToken) return;
 
-  const desiredSrc = new URL(TRACKS[trackKey], document.baseURI).href;
+  const desiredSrc = new URL(
+    TRACKS[trackKey],
+    document.baseURI
+  ).href;
+
   if (audioPlayer.src !== desiredSrc) {
     audioPlayer.src = TRACKS[trackKey];
     audioPlayer.dataset.track = trackKey;
     audioPlayer.load();
+
     try {
       await waitForAudioMetadata(token);
     } catch (error) {
       if (token === switchToken) {
         musicNeedsGesture = true;
         updateMusicButton();
-        showToast("No se pudo preparar esta canción. Revisa el archivo.", 3600);
+        showToast(
+          "No se pudo preparar esta canción. Revisa el archivo.",
+          3600
+        );
       }
       return;
     }
@@ -386,15 +393,20 @@ async function switchTrack(trackKey) {
   if (token !== switchToken) return;
 
   const savedTime = trackPositions[trackKey] || 0;
+
   try {
-    if (savedTime > 0 && Number.isFinite(audioPlayer.duration) && savedTime < audioPlayer.duration) {
+    if (
+      savedTime > 0 &&
+      Number.isFinite(audioPlayer.duration) &&
+      savedTime < audioPlayer.duration
+    ) {
       audioPlayer.currentTime = savedTime;
     } else {
       audioPlayer.currentTime = 0;
       trackPositions[trackKey] = 0;
     }
   } catch (error) {
-    // El navegador puede terminar de habilitar el seek después de metadata.
+    // El navegador puede terminar de habilitar el seek.
   }
 
   if (!musicEnabled) {
@@ -403,21 +415,24 @@ async function switchTrack(trackKey) {
     return;
   }
 
+  audioPlayer.volume = 0.38;
+
   try {
-    audioPlayer.volume = 0;
     await audioPlayer.play();
-    if (token !== switchToken) {
-      audioPlayer.pause();
-      return;
-    }
-    const faded = await fadeVolume(0.38, 420, token);
-    if (!faded) return;
+
+    if (token !== switchToken) return;
+
     musicNeedsGesture = false;
   } catch (error) {
     if (token !== switchToken) return;
+
     musicNeedsGesture = true;
-    showToast("Toca el botón de música para iniciar la canción.", 3200);
+    showToast(
+      "Toca el botón de música para iniciar la canción.",
+      3200
+    );
   }
+
   updateMusicButton();
 }
 

@@ -345,15 +345,6 @@ function fadeVolume(target, duration, token) {
 async function switchTrack(trackKey) {
   if (!TRACKS[trackKey]) return;
 
-  // No reiniciar una pista que ya está sonando en la pantalla actual.
-  if (trackKey === currentTrackKey &&
-    audioPlayer.dataset.track === trackKey &&
-    !audioPlayer.paused &&
-    audioPlayer.volume > 0.05) {
-  updateMusicButton();
-  return;
-  } 
-
   const token = ++switchToken;
   window.cancelAnimationFrame(fadeFrame);
 
